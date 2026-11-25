@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ekub | Profile</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script src="../js/layout.js"></script>
+
+    <script>
+        const savedProfile = JSON.parse(localStorage.getItem("ekubProfile")) || {
+            name: "User Name",
+            email: "user@example.com",
+            phone: "+251 9XX XXX XXX"
+        };
+
+        createLayout("profile", `
+            <div class="profile-page">
+
+                <div class="profile-page-heading">
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>Manage your personal information and account.</p>
+                    </div>
+                </div>
+
+                <section class="profile-card">
+
+                    <div class="profile-card-header">
+                        <div class="profile-avatar-large" id="profileAvatar">
+                            ${savedProfile.name.charAt(0).toUpperCase()}
+                        </div>
+
+                        <div class="profile-user-info">
+                            <h2 id="profileName">${savedProfile.name}</h2>
+                            <p>Ekub Member</p>
+                            <span class="profile-status">Active Member</span>
+                        </div>
+
+                        <button class="edit-profile-btn" id="editProfile">
+                            Edit Profile
+                        </button>
+                    </div>
+
+                    <div class="profile-divider"></div>
+
+                    <h3>Personal Information</h3>
+
+                    <div class="profile-info-grid">
+
+                        <div class="profile-info-item">
+                            <span>Full Name</span>
+                            <strong id="displayName">${savedProfile.name}</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Email Address</span>
+                            <strong id="displayEmail">${savedProfile.email}</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Phone Number</span>
+                            <strong id="displayPhone">${savedProfile.phone}</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Member ID</span>
+                            <strong>EK-00124</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Account Status</span>
+                            <strong class="active-text">Active</strong>
+                        </div>
+
+                        <div class="profile-info-item">
+                            <span>Member Since</span>
+                            <strong>January 2026</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="profile-security-card">
+                    <div>
+                        <h3>Account Security</h3>
+                        <p>Manage your password and account security.</p>
+                    </div>
+
+                    <button class="security-btn" id="changePassword">
+                        Change Password
+                    </button>
+                </section>
+
+                <div class="profile-modal" id="profileModal">
+
+                    <div class="profile-modal-content">
+
+                        <div class="profile-modal-heading">
+                            <div>
+                                <h2>Edit Profile</h2>
+                                <p>Update your personal information.</p>
+                            </div>
+
+                            <button class="modal-close" id="closeModal">&times;</button>
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="form-group">
+                                <label for="editName">Full Name</label>
+                                <input
+                                    type="text"
+                                    id="editName"
+                                    value="${savedProfile.name}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editEmail">Email Address</label>
+                                <input
+                                    type="email"
+                                    id="editEmail"
+                                    value="${savedProfile.email}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editPhone">Phone Number</label>
+                                <input
+                                    type="tel"
+                                    id="editPhone"
+                                    value="${savedProfile.phone}"
+                                    required
+                                >
+                            </div>
+
+                            <div class="profile-modal-buttons">
+                                <button type="button" class="cancel-btn" id="cancelEdit">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="save-profile-btn">
+                                    Save Changes
+                                </button>
+                            </div>
+
+                            <p class="profile-save-message" id="saveMessage"></p>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        `);
+
+        const modal = document.getElementById("profileModal");
+
+        document.getElementById("editProfile").addEventListener("click", function() {
+            modal.classList.add("modal-visible");
+        });
+
+        document.getElementById("closeModal").addEventListener("click", function() {
+            modal.classList.remove("modal-visible");
+        });
+
+        document.getElementById("cancelEdit").addEventListener("click", function() {
+            modal.classList.remove("modal-visible");
+        });
+
+        document.getElementById("profileForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const updatedProfile = {
+                name: document.getElementById("editName").value.trim(),
+                email: document.getElementById("editEmail").value.trim(),
+                phone: document.getElementById("editPhone").value.trim()
+            };
+
+            localStorage.setItem("ekubProfile", JSON.stringify(updatedProfile));
+
+            document.getElementById("profileName").textContent = updatedProfile.name;
+            document.getElementById("displayName").textContent = updatedProfile.name;
+            document.getElementById("displayEmail").textContent = updatedProfile.email;
+            document.getElementById("displayPhone").textContent = updatedProfile.phone;
+            document.getElementById("profileAvatar").textContent =
+                updatedProfile.name.charAt(0).toUpperCase();
+
+            document.getElementById("saveMessage").textContent =
+                "Your profile has been updated successfully!";
+
+            setTimeout(function() {
+                modal.classList.remove("modal-visible");
+                document.getElementById("saveMessage").textContent = "";
+            }, 1000);
+        });
+
+        document.getElementById("changePassword").addEventListener("click", function() {
+            alert("Change Password functionality will be added next.");
+        });
+
+    </script>
+
+</body>
+</html>

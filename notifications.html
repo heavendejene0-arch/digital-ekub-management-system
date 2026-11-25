@@ -1,0 +1,243 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ekub | Notifications</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script src="../js/layout.js"></script>
+
+    <script>
+        let notifications = JSON.parse(localStorage.getItem("ekubNotifications"));
+
+        if (!notifications) {
+            notifications = [
+                {
+                    id: 1,
+                    title: "Contribution Reminder",
+                    message: "Your monthly Ekub contribution of 2,000 ETB is due soon. Please complete your payment before the deadline.",
+                    date: "Today",
+                    type: "payment",
+                    read: false
+                },
+                {
+                    id: 2,
+                    title: "Payment Received",
+                    message: "Your contribution of 2,000 ETB has been successfully recorded.",
+                    date: "Yesterday",
+                    type: "success",
+                    read: false
+                },
+                {
+                    id: 3,
+                    title: "Ekub Winner Announcement",
+                    message: "The winner for this month's Ekub round has been selected. Check the Ekub details for more information.",
+                    date: "2 days ago",
+                    type: "announcement",
+                    read: true
+                },
+                {
+                    id: 4,
+                    title: "Upcoming Payment",
+                    message: "Your next contribution deadline is approaching. Make sure to pay on time to avoid penalties.",
+                    date: "3 days ago",
+                    type: "payment",
+                    read: true
+                },
+                {
+                    id: 5,
+                    title: "Account Updated",
+                    message: "Your profile information has been successfully updated.",
+                    date: "4 days ago",
+                    type: "success",
+                    read: true
+                }
+            ];
+
+            localStorage.setItem("ekubNotifications", JSON.stringify(notifications));
+        }
+
+        createLayout("notifications", `
+            <div class="notifications-page">
+
+                <div class="notifications-heading">
+                    <div>
+                        <h1>Notifications</h1>
+                        <p>Stay updated with your Ekub activities.</p>
+                    </div>
+                </div>
+
+                <section class="notification-summary">
+                    <div class="notification-summary-item">
+                        <span>Total Notifications</span>
+                        <h2 id="totalNotifications">0</h2>
+                    </div>
+
+                    <div class="notification-summary-item">
+                        <span>Unread Notifications</span>
+                        <h2 id="unreadNotifications">0</h2>
+                    </div>
+                </section>
+
+                <section class="notifications-card">
+
+                    <div class="notifications-toolbar">
+                        <div>
+                            <h2>Recent Notifications</h2>
+                            <p>Your latest account and Ekub updates.</p>
+                        </div>
+
+                        <div class="notification-actions">
+                            <button id="markAllRead" class="notification-action-btn">
+                                Mark all as read
+                            </button>
+
+                            <button id="clearAll" class="notification-clear-btn">
+                                Clear all
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notification-list" id="notificationList"></div>
+
+                </section>
+
+            </div>
+        `);
+
+        const notificationList = document.getElementById("notificationList");
+
+        function renderNotifications() {
+
+            document.getElementById("totalNotifications").textContent =
+                notifications.length;
+
+            document.getElementById("unreadNotifications").textContent =
+                notifications.filter(n => !n.read).length;
+
+            if (notifications.length === 0) {
+                notificationList.innerHTML = `
+                    <div class="notifications-empty">
+                        <h3>No notifications</h3>
+                        <p>You are all caught up. New notifications will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            notificationList.innerHTML = notifications.map(notification => {
+
+                let typeLabel = "Update";
+
+                if (notification.type === "payment") {
+                    typeLabel = "Payment";
+                } else if (notification.type === "success") {
+                    typeLabel = "Success";
+                } else if (notification.type === "announcement") {
+                    typeLabel = "Announcement";
+                }
+
+                return `
+                    <div class="notification-item ${notification.read ? "read" : "unread"}"
+                         data-id="${notification.id}">
+
+                        <div class="notification-type-icon ${notification.type}">
+                            ${typeLabel.charAt(0)}
+                        </div>
+
+                        <div class="notification-content">
+                            <div class="notification-title-row">
+                                <h3>${notification.title}</h3>
+
+                                ${notification.read
+                                    ? ""
+                                    : '<span class="notification-unread-dot"></span>'
+                                }
+                            </div>
+
+                            <p>${notification.message}</p>
+
+                            <span class="notification-date">${notification.date}</span>
+                        </div>
+
+                        <button class="notification-mark-btn"
+                                data-id="${notification.id}">
+                            ${notification.read ? "Read" : "Mark read"}
+                        </button>
+
+                    </div>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".notification-mark-btn").forEach(button => {
+
+                button.addEventListener("click", function(e) {
+                    e.stopPropagation();
+
+                    const id = Number(this.dataset.id);
+
+                    notifications = notifications.map(n =>
+                        n.id === id ? { ...n, read: true } : n
+                    );
+
+                    saveNotifications();
+                });
+            });
+
+            document.querySelectorAll(".notification-item").forEach(item => {
+
+                item.addEventListener("click", function() {
+
+                    const id = Number(this.dataset.id);
+
+                    notifications = notifications.map(n =>
+                        n.id === id ? { ...n, read: true } : n
+                    );
+
+                    saveNotifications();
+                });
+            });
+        }
+
+        function saveNotifications() {
+            localStorage.setItem(
+                "ekubNotifications",
+                JSON.stringify(notifications)
+            );
+
+            renderNotifications();
+        }
+
+        document.getElementById("markAllRead").addEventListener("click", function() {
+
+            notifications = notifications.map(n => ({
+                ...n,
+                read: true
+            }));
+
+            saveNotifications();
+        });
+
+        document.getElementById("clearAll").addEventListener("click", function() {
+
+            if (notifications.length === 0) return;
+
+            if (confirm("Are you sure you want to clear all notifications?")) {
+                notifications = [];
+                saveNotifications();
+            }
+        });
+
+        renderNotifications();
+
+    </script>
+
+</body>
+</html>
+```

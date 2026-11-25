@@ -1,0 +1,205 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ekub | My Ekub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script src="../js/layout.js"></script>
+
+    <script>
+        const contributions = [
+            {
+                date: "Nov 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid",
+                method: "Bank Transfer"
+            },
+            {
+                date: "Oct 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid",
+                method: "Bank Transfer"
+            },
+            {
+                date: "Sep 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid",
+                method: "Cash"
+            },
+            {
+                date: "Aug 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid",
+                method: "Bank Transfer"
+            },
+            {
+                date: "Jul 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid",
+                method: "Cash"
+            },
+            {
+                date: "Jun 15, 2026",
+                amount: "2,000 ETB",
+                status: "Pending",
+                method: "Not recorded"
+            }
+        ];
+
+        createLayout("ekub", `
+            <div class="ekub-page">
+
+                <!-- PAGE HEADER -->
+
+                <div class="ekub-page-heading">
+                    <div>
+                        <h1>My Ekub</h1>
+                        <p>Track your Ekub membership and contributions.</p>
+                    </div>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+
+                <div class="ekub-stats-grid">
+
+                    <div class="ekub-stat-card">
+                        <div class="ekub-stat-top">
+                            <span class="ekub-stat-label">Monthly Contribution</span>
+                            <div class="ekub-stat-icon">C</div>
+                        </div>
+                        <h2>2,000 ETB</h2>
+                        <p>Amount per month</p>
+                    </div>
+
+                    <div class="ekub-stat-card">
+                        <div class="ekub-stat-top">
+                            <span class="ekub-stat-label">Total Contributions</span>
+                            <div class="ekub-stat-icon">T</div>
+                        </div>
+                        <h2>10,000 ETB</h2>
+                        <p>5 recorded payments</p>
+                    </div>
+
+                    <div class="ekub-stat-card">
+                        <div class="ekub-stat-top">
+                            <span class="ekub-stat-label">Remaining Payments</span>
+                            <div class="ekub-stat-icon">R</div>
+                        </div>
+                        <h2>5</h2>
+                        <p>Payments remaining</p>
+                    </div>
+
+                    <div class="ekub-stat-card">
+                        <div class="ekub-stat-top">
+                            <span class="ekub-stat-label">Membership Status</span>
+                            <div class="ekub-stat-icon">M</div>
+                        </div>
+                        <h2 class="ekub-status-text">Active</h2>
+                        <p>Currently participating</p>
+                    </div>
+
+                </div>
+
+                <!-- CURRENT EKUB -->
+
+                <section class="current-ekub-card">
+
+                    <div class="current-ekub-header">
+                        <div>
+                            <span class="current-ekub-label">CURRENT EKUB CYCLE</span>
+                            <h2>Monthly Saving Circle</h2>
+                            <p>Cycle #12 · November 2026</p>
+                        </div>
+
+                        <span class="ekub-active-badge">Active</span>
+                    </div>
+
+                    <div class="current-ekub-details">
+
+                        <div class="current-ekub-detail">
+                            <span>Contribution Amount</span>
+                            <strong>2,000 ETB</strong>
+                        </div>
+
+                        <div class="current-ekub-detail">
+                            <span>Cycle Members</span>
+                            <strong>10 Members</strong>
+                        </div>
+
+                        <div class="current-ekub-detail">
+                            <span>Total Cycle Amount</span>
+                            <strong>20,000 ETB</strong>
+                        </div>
+
+                        <div class="current-ekub-detail">
+                            <span>Next Payment Date</span>
+                            <strong>December 15, 2026</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="ekub-progress-section">
+
+                        <div class="ekub-progress-heading">
+                            <span>Contribution Progress</span>
+                            <strong>5 / 10</strong>
+                        </div>
+
+                        <div class="ekub-progress-bar">
+                            <div class="ekub-progress-fill"></div>
+                        </div>
+
+                        <p>5 of 10 contributions recorded in this demo.</p>
+
+                    </div>
+
+                </section>
+
+                <!-- CONTRIBUTION HISTORY -->
+
+                <section class="contribution-history-card">
+
+                    <div class="contribution-history-heading">
+                        <div>
+                            <h2>Contribution History</h2>
+                            <p>Review your recent contribution records.</p>
+                        </div>
+                    </div>
+
+                    <div class="contribution-table-wrapper">
+
+                        <table class="contribution-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Payment Date</th>
+                                    <th>Amount</th>
+                                    <th>Payment Method</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="contributionTableBody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+        `);
+
+        const tableBody = document.getElementById("contributionTableBody");
+
+        tableBody.innerHTML = contributions.map(item => `
+            <tr>
+                <td>${item.date}</td>
+                <td class="contribution-d

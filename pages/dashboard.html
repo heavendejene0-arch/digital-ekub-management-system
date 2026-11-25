@@ -1,85 +1,286 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Member Dashboard | Digital Ekub</title>
+    <title>Digital Ekub | Dashboard</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-    <main class="member-dashboard">
+    <div id="app"></div>
 
-        <header class="dashboard-header">
-            <a href="../index.html" class="register-brand">
-                <span class="brand-icon">E</span>
-                <span>DIGITAL <strong>EKUB</strong></span>
-            </a>
+    <script src="../js/layout.js"></script>
 
-            <button id="logoutButton" class="logout-button">
-                Sign out
-            </button>
-        </header>
+    <script>
+        const dashboardTransactions = [
+            {
+                title: "Monthly Contribution",
+                date: "November 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid"
+            },
+            {
+                title: "Monthly Contribution",
+                date: "October 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid"
+            },
+            {
+                title: "Monthly Contribution",
+                date: "September 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid"
+            },
+            {
+                title: "Monthly Contribution",
+                date: "August 15, 2026",
+                amount: "2,000 ETB",
+                status: "Paid"
+            }
+        ];
 
-        <section class="dashboard-content">
+        const profile = JSON.parse(localStorage.getItem("ekubProfile")) || {
+            name: "Member"
+        };
 
-            <div class="dashboard-welcome">
-                <div>
-                    <p class="welcome-label">MEMBER OVERVIEW</p>
-                    <h1>Welcome, <span id="memberName">Member</span>.</h1>
-                    <p>Your community savings journey starts here.</p>
+        createLayout("dashboard", `
+            <div class="dashboard-page">
+
+                <!-- WELCOME -->
+
+                <div class="dashboard-welcome">
+                    <div>
+                        <h1>Welcome back, ${profile.name.split(" ")[0]}!</h1>
+                        <p>Here's an overview of your Ekub activities.</p>
+                    </div>
+
+                    <div class="dashboard-date">
+                        <span>Current Cycle</span>
+                        <strong>November 2026</strong>
+                    </div>
                 </div>
 
-                <div class="member-avatar" id="memberInitial">M</div>
+                <!-- STATISTICS -->
+
+                <div class="dashboard-stats-grid">
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-header">
+                            <span>Total Contributions</span>
+                            <div class="dashboard-stat-icon">T</div>
+                        </div>
+                        <h2>10,000 ETB</h2>
+                        <p>5 recorded payments</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-header">
+                            <span>Monthly Contribution</span>
+                            <div class="dashboard-stat-icon">C</div>
+                        </div>
+                        <h2>2,000 ETB</h2>
+                        <p>Fixed monthly amount</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-header">
+                            <span>Next Payment</span>
+                            <div class="dashboard-stat-icon">D</div>
+                        </div>
+                        <h2>Dec 15</h2>
+                        <p>Upcoming contribution</p>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-header">
+                            <span>Ekub Members</span>
+                            <div class="dashboard-stat-icon">M</div>
+                        </div>
+                        <h2>10 Members</h2>
+                        <p>In your saving circle</p>
+                    </div>
+
+                </div>
+
+                <!-- MAIN DASHBOARD CONTENT -->
+
+                <div class="dashboard-main-grid">
+
+                    <!-- LEFT COLUMN -->
+
+                    <div class="dashboard-main-left">
+
+                        <!-- CONTRIBUTION OVERVIEW -->
+
+                        <section class="dashboard-panel">
+
+                            <div class="dashboard-panel-heading">
+                                <div>
+                                    <h2>Contribution Overview</h2>
+                                    <p>Your progress in the current Ekub cycle.</p>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-overview-content">
+
+                                <div class="dashboard-overview-total">
+                                    <span>Total Contributed</span>
+                                    <h2>10,000 ETB</h2>
+                                </div>
+
+                                <div class="dashboard-overview-progress">
+                                    <div class="dashboard-progress-labels">
+                                        <span>Payment Progress</span>
+                                        <strong>5 of 10</strong>
+                                    </div>
+
+                                    <div class="dashboard-progress-track">
+                                        <div class="dashboard-progress-bar"></div>
+                                    </div>
+
+                                    <p>50% of your cycle payments recorded.</p>
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <!-- TRANSACTIONS -->
+
+                        <section class="dashboard-panel">
+
+                            <div class="dashboard-panel-heading">
+                                <div>
+                                    <h2>Recent Transactions</h2>
+                                    <p>Your latest recorded contributions.</p>
+                                </div>
+
+                                <a href="ekub.html" class="dashboard-view-link">
+                                    View All
+                                </a>
+                            </div>
+
+                            <div class="dashboard-transactions" id="transactionsList"></div>
+
+                        </section>
+
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+
+                    <div class="dashboard-main-right">
+
+                        <!-- PAYMENT REMINDER -->
+
+                        <section class="dashboard-reminder-panel">
+
+                            <div class="dashboard-reminder-icon">!</div>
+
+                            <h2>Upcoming Payment</h2>
+
+                            <p>Your next monthly contribution is approaching.</p>
+
+                            <div class="dashboard-reminder-details">
+                                <span>Payment Amount</span>
+                                <strong>2,000 ETB</strong>
+                            </div>
+
+                            <div class="dashboard-reminder-details">
+                                <span>Due Date</span>
+                                <strong>December 15, 2026</strong>
+                            </div>
+
+                            <div class="dashboard-reminder-details">
+                                <span>Payment Status</span>
+                                <strong class="dashboard-pending-text">Upcoming</strong>
+                            </div>
+
+                            <a href="ekub.html" class="dashboard-reminder-link">
+                                View Contribution Details
+                            </a>
+
+                        </section>
+
+                        <!-- QUICK LINKS -->
+
+                        <section class="dashboard-panel dashboard-quick-panel">
+
+                            <div class="dashboard-panel-heading">
+                                <div>
+                                    <h2>Quick Access</h2>
+                                    <p>Navigate to important pages.</p>
+                                </div>
+                            </div>
+
+                            <a href="ekub.html" class="dashboard-quick-link">
+                                <div class="dashboard-quick-icon">E</div>
+                                <div>
+                                    <strong>My Ekub</strong>
+                                    <span>View contributions</span>
+                                </div>
+                                <span class="quick-arrow">&rsaquo;</span>
+                            </a>
+
+                            <a href="profile.html" class="dashboard-quick-link">
+                                <div class="dashboard-quick-icon">P</div>
+                                <div>
+                                    <strong>My Profile</strong>
+                                    <span>Manage personal details</span>
+                                </div>
+                                <span class="quick-arrow">&rsaquo;</span>
+                            </a>
+
+                            <a href="notifications.html" class="dashboard-quick-link">
+                                <div class="dashboard-quick-icon">N</div>
+                                <div>
+                                    <strong>Notifications</strong>
+                                    <span>Check recent updates</span>
+                                </div>
+                                <span class="quick-arrow">&rsaquo;</span>
+                            </a>
+
+                            <a href="settings.html" class="dashboard-quick-link">
+                                <div class="dashboard-quick-icon">S</div>
+                                <div>
+                                    <strong>Settings</strong>
+                                    <span>Manage preferences</span>
+                                </div>
+                                <span class="quick-arrow">&rsaquo;</span>
+                            </a>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
             </div>
+        `);
 
-            <section class="dashboard-summary">
-                <div class="summary-card">
-                    <p>Membership status</p>
-                    <h2>Registered</h2>
-                    <span class="status-indicator">● Active demo profile</span>
+        const transactionList = document.getElementById("transactionsList");
+
+        transactionList.innerHTML = dashboardTransactions.map(transaction => `
+            <div class="dashboard-transaction-item">
+
+                <div class="dashboard-transaction-icon">+</div>
+
+                <div class="dashboard-transaction-info">
+                    <strong>${transaction.title}</strong>
+                    <span>${transaction.date}</span>
                 </div>
 
-                <div class="summary-card">
-                    <p>Member email</p>
-                    <h2 class="member-detail" id="memberEmail">Not available</h2>
-                    <span>Account information</span>
+                <div class="dashboard-transaction-right">
+                    <strong>${transaction.amount}</strong>
+                    <span class="dashboard-paid-status">${transaction.status}</span>
                 </div>
 
-                <div class="summary-card">
-                    <p>Phone number</p>
-                    <h2 class="member-detail" id="memberPhone">Not available</h2>
-                    <span>Contact information</span>
-                </div>
-            </section>
+            </div>
+        `).join("");
 
-            <section class="dashboard-panel">
-                <div>
-                    <p class="welcome-label">YOUR NEXT STEP</p>
-                    <h2>Explore your Ekub community.</h2>
-                    <p>
-                        Your dashboard will eventually help you manage
-                        savings groups, track contributions and view
-                        payout information.
-                    </p>
-                </div>
+    </script>
 
-                <div class="dashboard-placeholder">
-                    <span>EKUB</span>
-                    <p>Save together. Grow together.</p>
-                </div>
-            </section>
-
-            <p class="demo-notice">
-                This is a frontend demonstration. Real membership
-                and financial information will be connected to the
-                backend later.
-            </p>
-
-        </section>
-    </main>
-
-    <script src="../js/main.js"></script>
 </body>
 </html>
+```

@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ekub | Settings</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <div id="app"></div>
+
+    <script src="../js/layout.js"></script>
+
+    <script>
+        const settings = JSON.parse(localStorage.getItem("ekubSettings")) || {
+            language: "English",
+            emailNotifications: true,
+            paymentNotifications: true,
+            reminderNotifications: true
+        };
+
+        createLayout("settings", `
+            <div class="settings-page">
+
+                <div class="settings-heading">
+                    <h1>Settings</h1>
+                    <p>Manage your account preferences and application settings.</p>
+                </div>
+
+                <!-- LANGUAGE -->
+
+                <section class="settings-card">
+                    <div class="settings-section-heading">
+                        <div class="settings-icon">A</div>
+                        <div>
+                            <h2>Language</h2>
+                            <p>Choose your preferred application language.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Display Language</strong>
+                            <p>Select the language you prefer to use.</p>
+                        </div>
+
+                        <select id="languageSelect" class="settings-select">
+                            <option value="English">English</option>
+                            <option value="Amharic">Amharic (አማርኛ)</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- NOTIFICATIONS -->
+
+                <section class="settings-card">
+                    <div class="settings-section-heading">
+                        <div class="settings-icon">N</div>
+                        <div>
+                            <h2>Notifications</h2>
+                            <p>Manage the notifications you receive.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Email Notifications</strong>
+                            <p>Receive account updates through email.</p>
+                        </div>
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="emailToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Payment Notifications</strong>
+                            <p>Get notified about contributions and payments.</p>
+                        </div>
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="paymentToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Contribution Reminders</strong>
+                            <p>Receive reminders before payment deadlines.</p>
+                        </div>
+
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="reminderToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- SECURITY -->
+
+                <section class="settings-card">
+                    <div class="settings-section-heading">
+                        <div class="settings-icon">S</div>
+                        <div>
+                            <h2>Security</h2>
+                            <p>Manage your account security.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Password</strong>
+                            <p>Keep your account secure with a strong password.</p>
+                        </div>
+
+                        <button class="settings-action-btn" id="passwordBtn">
+                            Change Password
+                        </button>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Account Status</strong>
+                            <p>Your account is currently active.</p>
+                        </div>
+
+                        <span class="settings-active-status">Active</span>
+                    </div>
+                </section>
+
+                <!-- PREFERENCES -->
+
+                <section class="settings-card">
+                    <div class="settings-section-heading">
+                        <div class="settings-icon">P</div>
+                        <div>
+                            <h2>Preferences</h2>
+                            <p>Application and account preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Account Type</strong>
+                            <p>Your Digital Ekub account role.</p>
+                        </div>
+
+                        <span class="settings-value">Member</span>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <strong>Application</strong>
+                            <p>Digital Ekub Management System</p>
+                        </div>
+
+                        <span class="settings-value">Version 1.0</span>
+                    </div>
+                </section>
+
+                <div class="settings-save-area">
+                    <button class="settings-save-btn" id="saveSettings">
+                        Save Settings
+                    </button>
+
+                    <p id="settingsMessage"></p>
+                </div>
+
+            </div>
+        `);
+
+        // Load saved settings
+
+        document.getElementById("languageSelect").value = settings.language;
+        document.getElementById("emailToggle").checked = settings.emailNotifications;
+        document.getElementById("paymentToggle").checked = settings.paymentNotifications;
+        document.getElementById("reminderToggle").checked = settings.reminderNotifications;
+
+        // Save settings
+
+        document.getElementById("saveSettings").addEventListener("click", function() {
+
+            const updatedSettings = {
+                language: document.getElementById("languageSelect").value,
+                emailNotifications: document.getElementById("emailToggle").checked,
+                paymentNotifications: document.getElementById("paymentToggle").checked,
+                reminderNotifications: document.getElementById("reminderToggle").checked
+            };
+
+            localStorage.setItem("ekubSettings", JSON.stringify(updatedSettings));
+
+            document.getElementById("settingsMessage").textContent =
+                "Settings saved successfully!";
+
+            setTimeout(function() {
+                document.getElementById("settingsMessage").textContent = "";
+            }, 3000);
+        });
+
+        // Change password placeholder
+
+        document.getElementById("passwordBtn").addEventListener("click", function() {
+            alert("Password change functionality will be added next.");
+        });
+
+    </script>
+
+</body>
+</html>
