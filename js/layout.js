@@ -1,3 +1,4 @@
+
 function createLayout(activePage, pageContent) {
     const app = document.getElementById("app");
 
@@ -5,6 +6,7 @@ function createLayout(activePage, pageContent) {
         <div class="app-layout">
 
             <aside class="sidebar" id="sidebar">
+
                 <div class="sidebar-brand">
                     <div class="sidebar-logo">E</div>
                     <div class="sidebar-brand-text">
@@ -21,17 +23,37 @@ function createLayout(activePage, pageContent) {
                         <span>Dashboard</span>
                     </a>
 
-                    <a href="ekub.html" class="nav-item">
+                    <a href="ekub.html" class="nav-item ${activePage === 'ekub' ? 'active' : ''}">
                         <span class="nav-icon">◉</span>
                         <span>My Ekub</span>
                     </a>
 
-                    <a href="profile.html" class="nav-item ${activePage === 'profile' ? 'active' : ''}">
-                        <span class="nav-icon">♙</span>
-                        <span>My Profile</span>
+                    <a href="ekub-types.html" class="nav-item ${activePage === 'ekub-types' ? 'active' : ''}">
+                        <span class="nav-icon">▤</span>
+                        <span>Ekub Types</span>
                     </a>
 
-                    <a href="notifications.html" class="nav-item ${activePage === 'notifications' ? 'active' : ''}">
+                    <a href="payments.html" class="nav-item ${activePage === 'payments' ? 'active' : ''}">
+                        <span class="nav-icon">⇄</span>
+                        <span>Payments</span>
+                    </a>
+
+                    <a href="receipts.html" class="nav-item ${activePage === 'receipts' ? 'active' : ''}">
+                        <span class="nav-icon">▧</span>
+                        <span>Receipts</span>
+                    </a>
+
+                    <a href="penalties.html" class="nav-item ${activePage === 'penalties' ? 'active' : ''}">
+                        <span class="nav-icon">⚠</span>
+                        <span>Penalties</span>
+                    </a>
+
+                    <a href="reports.html" class="nav-item ${activePage === 'reports' ? 'active' : ''}">
+                        <span class="nav-icon">▥</span>
+                        <span>Reports</span>
+                    </a>
+
+                    <a href="../notifications.html" class="nav-item ${activePage === 'notifications' ? 'active' : ''}">
                         <span class="nav-icon">♧</span>
                         <span>Notifications</span>
                     </a>
@@ -40,6 +62,11 @@ function createLayout(activePage, pageContent) {
                 <div class="sidebar-label">PREFERENCES</div>
 
                 <nav class="sidebar-nav">
+                    <a href="profile.html" class="nav-item ${activePage === 'profile' ? 'active' : ''}">
+                        <span class="nav-icon">♙</span>
+                        <span>My Profile</span>
+                    </a>
+
                     <a href="settings.html" class="nav-item ${activePage === 'settings' ? 'active' : ''}">
                         <span class="nav-icon">⚙</span>
                         <span>Settings</span>
@@ -65,7 +92,7 @@ function createLayout(activePage, pageContent) {
             <div class="main-area">
 
                 <header class="topbar">
-                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <button class="menu-toggle" id="menuToggle" type="button">☰</button>
 
                     <div class="topbar-search">
                         <span>⌕</span>
@@ -73,7 +100,7 @@ function createLayout(activePage, pageContent) {
                     </div>
 
                     <div class="topbar-actions">
-                        <a href="notifications.html" class="topbar-notification" title="Notifications">
+                        <a href="../notifications.html" class="topbar-notification" title="Notifications">
                             ♧
                             <span class="notification-dot"></span>
                         </a>
@@ -96,10 +123,23 @@ function createLayout(activePage, pageContent) {
         </div>
     `;
 
+    // SIDEBAR TOGGLE
     const toggle = document.getElementById("menuToggle");
     const sidebar = document.getElementById("sidebar");
+    const layout = document.querySelector(".app-layout");
 
-    toggle.addEventListener("click", function () {
-        sidebar.classList.toggle("sidebar-open");
-    });
+    if (toggle && sidebar && layout) {
+        toggle.addEventListener("click", function () {
+
+            if (window.innerWidth <= 768) {
+                // Mobile: open and close sidebar
+                sidebar.classList.toggle("sidebar-open");
+            } else {
+                // Desktop: hide and show sidebar
+                layout.classList.toggle("sidebar-collapsed");
+            }
+
+        });
+    }
+
 }

@@ -1,205 +1,742 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Ekub | My Ekub</title>
+    <title>Digital Ekub | My Ekubs</title>
+
     <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .ekub-page {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            color: #17372B;
+        }
+
+        .ekub-page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ekub-page-heading h1 {
+            font-size: 28px;
+            margin: 8px 0;
+            color: #153B2D;
+        }
+
+        .ekub-page-heading p,
+        .my-ekub-heading p {
+            color: #83948B;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .ekub-eyebrow {
+            color: #07845C;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .ekub-join-btn {
+            background: #07845C;
+            color: white;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .ekub-join-btn:hover {
+            background: #056D4B;
+        }
+
+        .ekub-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .ekub-stat-card {
+            background: white;
+            border: 1px solid #E8EFEB;
+            border-radius: 13px;
+            padding: 21px;
+            min-width: 0;
+        }
+
+        .ekub-stat-card span {
+            color: #83948B;
+            font-size: 11px;
+        }
+
+        .ekub-stat-card h2 {
+            color: #123E2D;
+            font-size: 24px;
+            margin: 15px 0 8px;
+        }
+
+        .ekub-stat-card p {
+            color: #91A097;
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .my-ekub-section,
+        .contribution-history-card {
+            background: white;
+            border: 1px solid #E8EFEB;
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .my-ekub-heading,
+        .contribution-history-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .my-ekub-heading h2,
+        .contribution-history-heading h2 {
+            font-size: 17px;
+            margin: 0 0 7px;
+            color: #153B2D;
+        }
+
+        .my-ekub-controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .my-ekub-controls input,
+        .my-ekub-controls select {
+            height: 42px;
+            border: 1px solid #E5ECE7;
+            border-radius: 8px;
+            padding: 0 13px;
+            background: #FAFCFA;
+            color: #53665B;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .my-ekub-controls input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .my-ekub-controls input:focus,
+        .my-ekub-controls select:focus {
+            border-color: #07845C;
+        }
+
+        .my-ekub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .my-ekub-card {
+            border: 1px solid #E7EEE9;
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .my-ekub-card:hover {
+            border-color: #9CCEB8;
+            box-shadow: 0 5px 18px rgba(6,75,57,0.06);
+        }
+
+        .my-ekub-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .my-ekub-card-top h3 {
+            font-size: 14px;
+            margin: 0 0 6px;
+        }
+
+        .my-ekub-card-top p {
+            font-size: 11px;
+            color: #899990;
+            margin: 0;
+        }
+
+        .ekub-active-badge {
+            background: #E6F5ED;
+            color: #07845C;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .my-ekub-amount {
+            font-size: 22px;
+            color: #143D2D;
+            margin: 22px 0 4px;
+        }
+
+        .my-ekub-subtitle {
+            color: #899990;
+            font-size: 10px;
+        }
+
+        .my-ekub-details {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 20px 0 10px;
+            color: #718279;
+            font-size: 10px;
+        }
+
+        .ekub-progress-bar {
+            width: 100%;
+            height: 7px;
+            background: #EAF1EC;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .ekub-progress-fill {
+            height: 100%;
+            background: #07976B;
+            border-radius: 20px;
+        }
+
+        .my-ekub-card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .my-ekub-card-bottom span {
+            color: #87958D;
+            font-size: 10px;
+        }
+
+        .ekub-view-btn {
+            border: none;
+            background: #E9F5EF;
+            color: #07845C;
+            padding: 9px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .ekub-view-btn:hover {
+            background: #D5EDE0;
+        }
+
+        .contribution-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .contribution-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        .contribution-table th {
+            background: #F7FAF8;
+            color: #829188;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 14px;
+        }
+
+        .contribution-table td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #EDF1EE;
+            color: #53665B;
+            font-size: 11px;
+        }
+
+        .payment-paid {
+            color: #07845C;
+            background: #E6F5ED;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 10px;
+        }
+
+        .payment-pending {
+            color: #C27B22;
+            background: #FFF2DF;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 10px;
+        }
+
+        .my-ekub-explore {
+            background: #064B39;
+            border-radius: 13px;
+            padding: 27px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .my-ekub-explore h2 {
+            font-size: 17px;
+            margin: 0 0 8px;
+        }
+
+        .my-ekub-explore p {
+            color: #B5D0C2;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .my-ekub-explore a {
+            background: #D8F3A6;
+            color: #064B39;
+            padding: 11px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .ekub-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(0,0,0,0.45);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .ekub-modal.show {
+            display: flex;
+        }
+
+        .ekub-modal-content {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .ekub-modal-content h2 {
+            color: #064B39;
+            margin-top: 0;
+        }
+
+        .ekub-modal-content p {
+            color: #75857C;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .ekub-modal-close {
+            float: right;
+            border: none;
+            background: #EDF4EF;
+            border-radius: 7px;
+            padding: 7px 11px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 1100px) {
+            .ekub-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .ekub-page-heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ekub-join-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .ekub-stats-grid,
+            .my-ekub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .my-ekub-controls {
+                flex-direction: column;
+            }
+
+            .my-ekub-section,
+            .contribution-history-card {
+                padding: 16px;
+            }
+
+            .my-ekub-explore {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ekub-page-heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <div id="app"></div>
+<div id="app"></div>
 
-    <script src="../js/layout.js"></script>
+<script src="../js/layout.js"></script>
 
-    <script>
-        const contributions = [
-            {
-                date: "Nov 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid",
-                method: "Bank Transfer"
-            },
-            {
-                date: "Oct 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid",
-                method: "Bank Transfer"
-            },
-            {
-                date: "Sep 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid",
-                method: "Cash"
-            },
-            {
-                date: "Aug 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid",
-                method: "Bank Transfer"
-            },
-            {
-                date: "Jul 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid",
-                method: "Cash"
-            },
-            {
-                date: "Jun 15, 2026",
-                amount: "2,000 ETB",
-                status: "Pending",
-                method: "Not recorded"
-            }
-        ];
+<script>
 
-        createLayout("ekub", `
-            <div class="ekub-page">
+const groups = [
+    {
+        name: "Merchant Ekub",
+        description: "A circle for business growth.",
+        amount: 5000,
+        members: 24,
+        progress: 75,
+        date: "20 Nov 2026",
+        status: "Active"
+    },
+    {
+        name: "Driver Ekub",
+        description: "Supporting transport professionals.",
+        amount: 2500,
+        members: 24,
+        progress: 50,
+        date: "20 Nov 2026",
+        status: "Active"
+    },
+    {
+        name: "Worker Ekub",
+        description: "Building financial stability together.",
+        amount: 3000,
+        members: 20,
+        progress: 30,
+        date: "25 Nov 2026",
+        status: "Active"
+    },
+    {
+        name: "House Ekub",
+        description: "Saving towards your dream home.",
+        amount: 2000,
+        members: 20,
+        progress: 45,
+        date: "25 Nov 2026",
+        status: "Active"
+    }
+];
 
-                <!-- PAGE HEADER -->
+const contributions = [
+    { date: "Nov 15, 2026", amount: 2000, method: "Bank Transfer", status: "Paid" },
+    { date: "Oct 15, 2026", amount: 2000, method: "Bank Transfer", status: "Paid" },
+    { date: "Sep 15, 2026", amount: 2000, method: "Cash", status: "Paid" },
+    { date: "Aug 15, 2026", amount: 2000, method: "Bank Transfer", status: "Paid" },
+    { date: "Jul 15, 2026", amount: 2000, method: "Cash", status: "Paid" },
+    { date: "Jun 15, 2026", amount: 2000, method: "Not recorded", status: "Pending" }
+];
 
-                <div class="ekub-page-heading">
+function formatETB(amount) {
+    return "ETB " + amount.toLocaleString("en-US");
+}
+
+function renderGroups(list) {
+
+    const container = document.getElementById("ekubGroups");
+
+    if (!container) return;
+
+    if (list.length === 0) {
+        container.innerHTML = "<p>No Ekub groups found.</p>";
+        return;
+    }
+
+    container.innerHTML = list.map(group => {
+
+        const index = groups.indexOf(group);
+
+        return `
+            <article class="my-ekub-card">
+
+                <div class="my-ekub-card-top">
                     <div>
-                        <h1>My Ekub</h1>
-                        <p>Track your Ekub membership and contributions.</p>
+                        <h3>${group.name}</h3>
+                        <p>${group.description}</p>
+                    </div>
+
+                    <span class="ekub-active-badge">
+                        ${group.status}
+                    </span>
+                </div>
+
+                <h2 class="my-ekub-amount">
+                    ${formatETB(group.amount)}
+                </h2>
+
+                <span class="my-ekub-subtitle">
+                    Monthly contribution
+                </span>
+
+                <div class="my-ekub-details">
+                    <span>${group.members} members</span>
+                    <span>${group.progress}% complete</span>
+                </div>
+
+                <div class="ekub-progress-bar">
+                    <div class="ekub-progress-fill"
+                         style="width:${group.progress}%">
                     </div>
                 </div>
 
-                <!-- SUMMARY CARDS -->
+                <div class="my-ekub-card-bottom">
+                    <span>Next payment: ${group.date}</span>
 
-                <div class="ekub-stats-grid">
-
-                    <div class="ekub-stat-card">
-                        <div class="ekub-stat-top">
-                            <span class="ekub-stat-label">Monthly Contribution</span>
-                            <div class="ekub-stat-icon">C</div>
-                        </div>
-                        <h2>2,000 ETB</h2>
-                        <p>Amount per month</p>
-                    </div>
-
-                    <div class="ekub-stat-card">
-                        <div class="ekub-stat-top">
-                            <span class="ekub-stat-label">Total Contributions</span>
-                            <div class="ekub-stat-icon">T</div>
-                        </div>
-                        <h2>10,000 ETB</h2>
-                        <p>5 recorded payments</p>
-                    </div>
-
-                    <div class="ekub-stat-card">
-                        <div class="ekub-stat-top">
-                            <span class="ekub-stat-label">Remaining Payments</span>
-                            <div class="ekub-stat-icon">R</div>
-                        </div>
-                        <h2>5</h2>
-                        <p>Payments remaining</p>
-                    </div>
-
-                    <div class="ekub-stat-card">
-                        <div class="ekub-stat-top">
-                            <span class="ekub-stat-label">Membership Status</span>
-                            <div class="ekub-stat-icon">M</div>
-                        </div>
-                        <h2 class="ekub-status-text">Active</h2>
-                        <p>Currently participating</p>
-                    </div>
-
+                    <button class="ekub-view-btn"
+                            onclick="viewEkub(${index})">
+                        View details →
+                    </button>
                 </div>
 
-                <!-- CURRENT EKUB -->
+            </article>
+        `;
 
-                <section class="current-ekub-card">
+    }).join("");
+}
 
-                    <div class="current-ekub-header">
-                        <div>
-                            <span class="current-ekub-label">CURRENT EKUB CYCLE</span>
-                            <h2>Monthly Saving Circle</h2>
-                            <p>Cycle #12 · November 2026</p>
-                        </div>
+function viewEkub(index) {
 
-                        <span class="ekub-active-badge">Active</span>
-                    </div>
+    const group = groups[index];
 
-                    <div class="current-ekub-details">
+    document.getElementById("modalContent").innerHTML = `
+        <button class="ekub-modal-close" onclick="closeEkubModal()">
+            ✕
+        </button>
 
-                        <div class="current-ekub-detail">
-                            <span>Contribution Amount</span>
-                            <strong>2,000 ETB</strong>
-                        </div>
+        <h2>${group.name}</h2>
 
-                        <div class="current-ekub-detail">
-                            <span>Cycle Members</span>
-                            <strong>10 Members</strong>
-                        </div>
+        <p>${group.description}</p>
 
-                        <div class="current-ekub-detail">
-                            <span>Total Cycle Amount</span>
-                            <strong>20,000 ETB</strong>
-                        </div>
+        <p><strong>Monthly contribution:</strong> ${formatETB(group.amount)}</p>
 
-                        <div class="current-ekub-detail">
-                            <span>Next Payment Date</span>
-                            <strong>December 15, 2026</strong>
-                        </div>
+        <p><strong>Members:</strong> ${group.members}</p>
 
-                    </div>
+        <p><strong>Progress:</strong> ${group.progress}%</p>
 
-                    <div class="ekub-progress-section">
+        <p><strong>Next payment:</strong> ${group.date}</p>
 
-                        <div class="ekub-progress-heading">
-                            <span>Contribution Progress</span>
-                            <strong>5 / 10</strong>
-                        </div>
+        <p><strong>Status:</strong> ${group.status}</p>
+    `;
 
-                        <div class="ekub-progress-bar">
-                            <div class="ekub-progress-fill"></div>
-                        </div>
+    document.getElementById("ekubModal").classList.add("show");
+}
 
-                        <p>5 of 10 contributions recorded in this demo.</p>
+function closeEkubModal() {
+    document.getElementById("ekubModal").classList.remove("show");
+}
 
-                    </div>
+createLayout("ekub", `
 
-                </section>
+<div class="ekub-page">
 
-                <!-- CONTRIBUTION HISTORY -->
+    <section class="ekub-page-heading">
+        <div>
+            <span class="ekub-eyebrow">MY EKUB WORKSPACE</span>
+            <h1>Your circles. Your shared ambitions.</h1>
+            <p>Manage your Ekub memberships and keep your savings moving.</p>
+        </div>
 
-                <section class="contribution-history-card">
+        <a href="ekub-types.html" class="ekub-join-btn">
+            + Join an Ekub
+        </a>
+    </section>
 
-                    <div class="contribution-history-heading">
-                        <div>
-                            <h2>Contribution History</h2>
-                            <p>Review your recent contribution records.</p>
-                        </div>
-                    </div>
+    <section class="ekub-stats-grid">
 
-                    <div class="contribution-table-wrapper">
+        <div class="ekub-stat-card">
+            <span>Active Ekubs</span>
+            <h2>04</h2>
+            <p>Currently participating</p>
+        </div>
 
-                        <table class="contribution-table">
+        <div class="ekub-stat-card">
+            <span>Monthly Commitment</span>
+            <h2>ETB 12,500</h2>
+            <p>Across 4 Ekub groups</p>
+        </div>
 
-                            <thead>
-                                <tr>
-                                    <th>Payment Date</th>
-                                    <th>Amount</th>
-                                    <th>Payment Method</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
+        <div class="ekub-stat-card">
+            <span>Total Contributions</span>
+            <h2>ETB 148,500</h2>
+            <p>Your recorded savings</p>
+        </div>
 
-                            <tbody id="contributionTableBody"></tbody>
+        <div class="ekub-stat-card">
+            <span>Combined Circle Value</span>
+            <h2>ETB 300,000</h2>
+            <p>Total expected group pools</p>
+        </div>
 
-                        </table>
+    </section>
 
-                    </div>
+    <section class="my-ekub-section">
 
-                </section>
-
+        <div class="my-ekub-heading">
+            <div>
+                <h2>Your Ekub circles</h2>
+                <p>Manage your active and completed savings groups.</p>
             </div>
-        `);
+        </div>
 
-        const tableBody = document.getElementById("contributionTableBody");
+        <div class="my-ekub-controls">
 
-        tableBody.innerHTML = contributions.map(item => `
-            <tr>
-                <td>${item.date}</td>
-                <td class="contribution-d
+            <input type="search"
+                   id="ekubSearch"
+                   placeholder="Search Ekub groups...">
+
+            <select id="ekubSort">
+                <option value="default">Sort by: Default</option>
+                <option value="low">Lowest contribution</option>
+                <option value="high">Highest contribution</option>
+            </select>
+
+        </div>
+
+        <div class="my-ekub-grid" id="ekubGroups"></div>
+
+    </section>
+
+    <section class="contribution-history-card">
+
+        <div class="contribution-history-heading">
+            <div>
+                <h2>Recent contributions</h2>
+                <p>Your latest contribution records.</p>
+            </div>
+        </div>
+
+        <div class="contribution-table-wrapper">
+
+            <table class="contribution-table">
+
+                <thead>
+                    <tr>
+                        <th>Payment Date</th>
+                        <th>Amount</th>
+                        <th>Payment Method</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${contributions.map(item => `
+                        <tr>
+                            <td>${item.date}</td>
+                            <td>${formatETB(item.amount)}</td>
+                            <td>${item.method}</td>
+                            <td>
+                                <span class="${item.status === "Paid" ? "payment-paid" : "payment-pending"}">
+                                    ${item.status}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="my-ekub-explore">
+        <div>
+            <h2>There's an Ekub for every ambition.</h2>
+            <p>Explore more savings opportunities and grow together.</p>
+        </div>
+
+        <a href="ekub-types.html">Explore Ekub Types →</a>
+    </section>
+
+</div>
+
+<div class="ekub-modal" id="ekubModal"
+     onclick="if(event.target === this) closeEkubModal()">
+
+    <div class="ekub-modal-content" id="modalContent"></div>
+
+</div>
+
+`);
+
+renderGroups(groups);
+
+document.getElementById("ekubSearch").addEventListener("input", function() {
+
+    const query = this.value.toLowerCase();
+
+    const filtered = groups.filter(group =>
+        group.name.toLowerCase().includes(query) ||
+        group.description.toLowerCase().includes(query)
+    );
+
+    renderGroups(filtered);
+
+});
+
+document.getElementById("ekubSort").addEventListener("change", function() {
+
+    let sorted = [...groups];
+
+    if (this.value === "low") {
+        sorted.sort((a, b) => a.amount - b.amount);
+    }
+
+    if (this.value === "high") {
+        sorted.sort((a, b) => b.amount - a.amount);
+    }
+
+    renderGroups(sorted);
+
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeEkubModal();
+    }
+});
+
+</script>
+
+</body>
+</html>

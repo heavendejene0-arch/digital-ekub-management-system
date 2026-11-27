@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Ekub | Logout</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .logout-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F5F8F6;
+            padding: 20px;
+        }
+
+        .logout-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .logout-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: #EAF5EE;
+            color: #07845C;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .logout-card h2 {
+            color: #064B39;
+            margin-bottom: 12px;
+        }
+
+        .logout-card p {
+            color: #718078;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .logout-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .logout-actions button,
+        .logout-actions a {
+            flex: 1;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .cancel-btn {
+            background: #F1F5F2;
+            color: #064B39;
+            border: none;
+        }
+
+        .confirm-btn {
+            background: #07845C;
+            color: white;
+            border: none;
+        }
+
+        .confirm-btn:hover {
+            background: #064B39;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="logout-page">
+    <div class="logout-card">
+
+        <div class="logout-icon">↪</div>
+
+        <h2>Leaving So Soon?</h2>
+
+        <p>
+            Are you sure you want to log out of your
+            Digital Ekub account?
+        </p>
+
+        <div class="logout-actions">
+            <button class="cancel-btn" onclick="goBack()">
+                Cancel
+            </button>
+
+            <button class="confirm-btn" onclick="logout()">
+                Log Out
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+
+    async function logout() {
+        // Supabase sign-out will be connected here.
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

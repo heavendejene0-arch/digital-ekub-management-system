@@ -1,286 +1,384 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Ekub | Dashboard</title>
-    <link rel="stylesheet" href="../css/style.css">
-</head>
+    <title>Dashboard | Digital Ekub</title>
+ <link rel="stylesheet" href="../css/style.css">
 <body>
 
-    <div id="app"></div>
+<div id="app"></div>
 
-    <script src="../js/layout.js"></script>
+<script src="../js/layout.js"></script>
 
-    <script>
-        const dashboardTransactions = [
-            {
-                title: "Monthly Contribution",
-                date: "November 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid"
-            },
-            {
-                title: "Monthly Contribution",
-                date: "October 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid"
-            },
-            {
-                title: "Monthly Contribution",
-                date: "September 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid"
-            },
-            {
-                title: "Monthly Contribution",
-                date: "August 15, 2026",
-                amount: "2,000 ETB",
-                status: "Paid"
-            }
-        ];
+<script>
+    const profile = JSON.parse(localStorage.getItem("ekubProfile") || "{}");
+    const fullName = profile.fullName || profile.name || "Member";
+    const firstName = fullName.split(" ")[0];
 
-        const profile = JSON.parse(localStorage.getItem("ekubProfile")) || {
-            name: "Member"
-        };
+    const dashboardContent = `
+        <div class="dashboard-page">
 
-        createLayout("dashboard", `
-            <div class="dashboard-page">
+            <!-- WELCOME -->
+            <section class="dash-welcome">
+                <div>
+                    <span class="dash-eyebrow">MEMBER OVERVIEW</span>
+                    <h1>Good day, ${firstName}!</h1>
+                    <p>Here's an overview of your savings and Ekub activity.</p>
+                </div>
 
-                <!-- WELCOME -->
+                <a href="ekub-types.html" class="dash-join-btn">
+                    + Join an Ekub
+                </a>
+            </section>
 
-                <div class="dashboard-welcome">
+            <!-- STAT CARDS -->
+            <section class="dash-stats">
+
+                <div class="dash-stat-card">
+                    <div class="dash-stat-top">
+                        <span>Total Contributions</span>
+                        <div class="dash-stat-icon green">↗</div>
+                    </div>
+                    <h2>10,000 <small>ETB</small></h2>
+                    <p class="dash-stat-note">Across your Ekub groups</p>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="dash-stat-top">
+                        <span>Monthly Contribution</span>
+                        <div class="dash-stat-icon blue">↻</div>
+                    </div>
+                    <h2>2,000 <small>ETB</small></h2>
+                    <p class="dash-stat-note">Your monthly commitment</p>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="dash-stat-top">
+                        <span>Active Ekubs</span>
+                        <div class="dash-stat-icon purple">◉</div>
+                    </div>
+                    <h2>2 <small>Groups</small></h2>
+                    <p class="dash-stat-note">Currently participating</p>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="dash-stat-top">
+                        <span>Pending Payments</span>
+                        <div class="dash-stat-icon orange">!</div>
+                    </div>
+                    <h2>1 <small>Payment</small></h2>
+                    <p class="dash-stat-note">Needs your attention</p>
+                </div>
+
+            </section>
+
+            <!-- MAIN DASHBOARD GRID -->
+            <section class="dash-main-grid">
+
+                <!-- CONTRIBUTION CHART -->
+                <div class="dash-panel dash-chart-panel">
+                    <div class="dash-section-heading">
+                        <div>
+                            <h3>Contribution Overview</h3>
+                            <p>Your contribution activity over time</p>
+                        </div>
+                        <span class="dash-chart-period">Last 6 months</span>
+                    </div>
+
+                    <div class="dash-chart-summary">
+                        <div>
+                            <span>Total saved</span>
+                            <strong>10,000 ETB</strong>
+                        </div>
+                        <span class="dash-chart-growth">↗ Consistent saving</span>
+                    </div>
+
+                    <div class="dash-chart">
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">1,000</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar" style="height:35%"></div>
+                            </div>
+                            <span class="dash-chart-month">Jul</span>
+                        </div>
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">2,000</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar" style="height:55%"></div>
+                            </div>
+                            <span class="dash-chart-month">Aug</span>
+                        </div>
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">1,500</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar" style="height:45%"></div>
+                            </div>
+                            <span class="dash-chart-month">Sep</span>
+                        </div>
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">2,000</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar" style="height:65%"></div>
+                            </div>
+                            <span class="dash-chart-month">Oct</span>
+                        </div>
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">2,000</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar" style="height:80%"></div>
+                            </div>
+                            <span class="dash-chart-month">Nov</span>
+                        </div>
+
+                        <div class="dash-chart-column">
+                            <span class="dash-chart-value">1,500</span>
+                            <div class="dash-bar-group">
+                                <div class="dash-bar current" style="height:60%"></div>
+                            </div>
+                            <span class="dash-chart-month">Dec</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- NEXT PAYMENT -->
+                <div class="dash-panel dash-next-payment">
+
+                    <div class="dash-payment-top">
+                        <div>
+                            <h3>Upcoming Payment</h3>
+                            <p>Stay on track with your Ekub</p>
+                        </div>
+                        <span class="dash-payment-tag">UPCOMING</span>
+                    </div>
+
+                    <div class="dash-payment-cycle">
+                        <span>Monthly Ekub</span>
+                        <strong>December Cycle</strong>
+                    </div>
+
+                    <div class="dash-payment-amount">
+                        <span>Contribution amount</span>
+                        <h2>2,000 <small>ETB</small></h2>
+                    </div>
+
+                    <div class="dash-payment-details">
+                        <div>
+                            <span>Due date</span>
+                            <strong>December 15, 2026</strong>
+                        </div>
+                        <div>
+                            <span>Payment status</span>
+                            <strong class="dash-status-warning">Pending</strong>
+                        </div>
+                    </div>
+
+                    <a href="payments.html" class="dash-payment-button">
+                        Make Payment →
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- EKUB GROUPS -->
+            <section class="dash-ekub-types">
+
+                <div class="dash-section-heading">
                     <div>
-                        <h1>Welcome back, ${profile.name.split(" ")[0]}!</h1>
-                        <p>Here's an overview of your Ekub activities.</p>
+                        <h3>My Ekub Groups</h3>
+                        <p>Groups you are currently participating in</p>
                     </div>
-
-                    <div class="dashboard-date">
-                        <span>Current Cycle</span>
-                        <strong>November 2026</strong>
-                    </div>
+                    <a href="ekub.html" class="dash-small-link">View all →</a>
                 </div>
 
-                <!-- STATISTICS -->
+                <div class="dash-type-grid">
 
-                <div class="dashboard-stats-grid">
-
-                    <div class="dashboard-stat-card">
-                        <div class="dashboard-stat-header">
-                            <span>Total Contributions</span>
-                            <div class="dashboard-stat-icon">T</div>
+                    <div class="dash-type-card">
+                        <div class="dash-type-card-top">
+                            <div class="dash-type-icon">◉</div>
+                            <span class="dash-status-success">ACTIVE</span>
                         </div>
-                        <h2>10,000 ETB</h2>
-                        <p>5 recorded payments</p>
-                    </div>
-
-                    <div class="dashboard-stat-card">
-                        <div class="dashboard-stat-header">
-                            <span>Monthly Contribution</span>
-                            <div class="dashboard-stat-icon">C</div>
+                        <h4>Monthly Ekub</h4>
+                        <p>12 members · Monthly cycle</p>
+                        <div class="dash-type-bottom">
+                            <div>
+                                <span>Contribution</span>
+                                <strong>1,000 ETB</strong>
+                            </div>
+                            <div>
+                                <span>Next payout</span>
+                                <strong>Dec 20</strong>
+                            </div>
                         </div>
-                        <h2>2,000 ETB</h2>
-                        <p>Fixed monthly amount</p>
                     </div>
 
-                    <div class="dashboard-stat-card">
-                        <div class="dashboard-stat-header">
-                            <span>Next Payment</span>
-                            <div class="dashboard-stat-icon">D</div>
+                    <div class="dash-type-card">
+                        <div class="dash-type-card-top">
+                            <div class="dash-type-icon purple">◈</div>
+                            <span class="dash-status-success">ACTIVE</span>
                         </div>
-                        <h2>Dec 15</h2>
-                        <p>Upcoming contribution</p>
-                    </div>
-
-                    <div class="dashboard-stat-card">
-                        <div class="dashboard-stat-header">
-                            <span>Ekub Members</span>
-                            <div class="dashboard-stat-icon">M</div>
+                        <h4>Weekly Ekub</h4>
+                        <p>10 members · Weekly cycle</p>
+                        <div class="dash-type-bottom">
+                            <div>
+                                <span>Contribution</span>
+                                <strong>1,000 ETB</strong>
+                            </div>
+                            <div>
+                                <span>Next payout</span>
+                                <strong>Dec 7</strong>
+                            </div>
                         </div>
-                        <h2>10 Members</h2>
-                        <p>In your saving circle</p>
                     </div>
+
+                    <a href="ekub-types.html" class="dash-type-card dash-add-card">
+                        <div class="dash-add-icon">+</div>
+                        <h4>Explore Ekub</h4>
+                        <p>Find a new saving group</p>
+                    </a>
 
                 </div>
 
-                <!-- MAIN DASHBOARD CONTENT -->
+            </section>
 
-                <div class="dashboard-main-grid">
+            <!-- BOTTOM GRID -->
+            <section class="dash-bottom-grid">
 
-                    <!-- LEFT COLUMN -->
+                <!-- TRANSACTIONS -->
+                <div class="dash-panel dash-transactions">
 
-                    <div class="dashboard-main-left">
-
-                        <!-- CONTRIBUTION OVERVIEW -->
-
-                        <section class="dashboard-panel">
-
-                            <div class="dashboard-panel-heading">
-                                <div>
-                                    <h2>Contribution Overview</h2>
-                                    <p>Your progress in the current Ekub cycle.</p>
-                                </div>
-                            </div>
-
-                            <div class="dashboard-overview-content">
-
-                                <div class="dashboard-overview-total">
-                                    <span>Total Contributed</span>
-                                    <h2>10,000 ETB</h2>
-                                </div>
-
-                                <div class="dashboard-overview-progress">
-                                    <div class="dashboard-progress-labels">
-                                        <span>Payment Progress</span>
-                                        <strong>5 of 10</strong>
-                                    </div>
-
-                                    <div class="dashboard-progress-track">
-                                        <div class="dashboard-progress-bar"></div>
-                                    </div>
-
-                                    <p>50% of your cycle payments recorded.</p>
-                                </div>
-
-                            </div>
-
-                        </section>
-
-                        <!-- TRANSACTIONS -->
-
-                        <section class="dashboard-panel">
-
-                            <div class="dashboard-panel-heading">
-                                <div>
-                                    <h2>Recent Transactions</h2>
-                                    <p>Your latest recorded contributions.</p>
-                                </div>
-
-                                <a href="ekub.html" class="dashboard-view-link">
-                                    View All
-                                </a>
-                            </div>
-
-                            <div class="dashboard-transactions" id="transactionsList"></div>
-
-                        </section>
-
+                    <div class="dash-section-heading">
+                        <div>
+                            <h3>Recent Transactions</h3>
+                            <p>Your latest payment activity</p>
+                        </div>
+                        <a href="payments.html" class="dash-small-link">View all →</a>
                     </div>
 
-                    <!-- RIGHT COLUMN -->
+                    <div class="dash-transaction-list">
 
-                    <div class="dashboard-main-right">
-
-                        <!-- PAYMENT REMINDER -->
-
-                        <section class="dashboard-reminder-panel">
-
-                            <div class="dashboard-reminder-icon">!</div>
-
-                            <h2>Upcoming Payment</h2>
-
-                            <p>Your next monthly contribution is approaching.</p>
-
-                            <div class="dashboard-reminder-details">
-                                <span>Payment Amount</span>
-                                <strong>2,000 ETB</strong>
-                            </div>
-
-                            <div class="dashboard-reminder-details">
-                                <span>Due Date</span>
-                                <strong>December 15, 2026</strong>
-                            </div>
-
-                            <div class="dashboard-reminder-details">
-                                <span>Payment Status</span>
-                                <strong class="dashboard-pending-text">Upcoming</strong>
-                            </div>
-
-                            <a href="ekub.html" class="dashboard-reminder-link">
-                                View Contribution Details
-                            </a>
-
-                        </section>
-
-                        <!-- QUICK LINKS -->
-
-                        <section class="dashboard-panel dashboard-quick-panel">
-
-                            <div class="dashboard-panel-heading">
+                        <div class="dash-transaction">
+                            <div class="dash-transaction-info">
+                                <div class="dash-transaction-icon">↗</div>
                                 <div>
-                                    <h2>Quick Access</h2>
-                                    <p>Navigate to important pages.</p>
+                                    <strong>Monthly Contribution</strong>
+                                    <span>November 15, 2026</span>
                                 </div>
                             </div>
+                            <div class="dash-transaction-amount">
+                                <strong>-1,000 ETB</strong>
+                                <span class="dash-paid">Paid</span>
+                            </div>
+                        </div>
 
-                            <a href="ekub.html" class="dashboard-quick-link">
-                                <div class="dashboard-quick-icon">E</div>
+                        <div class="dash-transaction">
+                            <div class="dash-transaction-info">
+                                <div class="dash-transaction-icon">↗</div>
                                 <div>
-                                    <strong>My Ekub</strong>
-                                    <span>View contributions</span>
+                                    <strong>Weekly Contribution</strong>
+                                    <span>November 8, 2026</span>
                                 </div>
-                                <span class="quick-arrow">&rsaquo;</span>
-                            </a>
+                            </div>
+                            <div class="dash-transaction-amount">
+                                <strong>-1,000 ETB</strong>
+                                <span class="dash-paid">Paid</span>
+                            </div>
+                        </div>
 
-                            <a href="profile.html" class="dashboard-quick-link">
-                                <div class="dashboard-quick-icon">P</div>
+                        <div class="dash-transaction">
+                            <div class="dash-transaction-info">
+                                <div class="dash-transaction-icon">↗</div>
                                 <div>
-                                    <strong>My Profile</strong>
-                                    <span>Manage personal details</span>
+                                    <strong>Monthly Contribution</strong>
+                                    <span>October 15, 2026</span>
                                 </div>
-                                <span class="quick-arrow">&rsaquo;</span>
-                            </a>
+                            </div>
+                            <div class="dash-transaction-amount">
+                                <strong>-1,000 ETB</strong>
+                                <span class="dash-paid">Paid</span>
+                            </div>
+                        </div>
 
-                            <a href="notifications.html" class="dashboard-quick-link">
-                                <div class="dashboard-quick-icon">N</div>
+                        <div class="dash-transaction">
+                            <div class="dash-transaction-info">
+                                <div class="dash-transaction-icon">↗</div>
                                 <div>
-                                    <strong>Notifications</strong>
-                                    <span>Check recent updates</span>
+                                    <strong>Weekly Contribution</strong>
+                                    <span>October 8, 2026</span>
                                 </div>
-                                <span class="quick-arrow">&rsaquo;</span>
-                            </a>
-
-                            <a href="settings.html" class="dashboard-quick-link">
-                                <div class="dashboard-quick-icon">S</div>
-                                <div>
-                                    <strong>Settings</strong>
-                                    <span>Manage preferences</span>
-                                </div>
-                                <span class="quick-arrow">&rsaquo;</span>
-                            </a>
-
-                        </section>
+                            </div>
+                            <div class="dash-transaction-amount">
+                                <strong>-1,000 ETB</strong>
+                                <span class="dash-paid">Paid</span>
+                            </div>
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
-        `);
+                <!-- SIDE PANELS -->
+                <div class="dash-side-panels">
 
-        const transactionList = document.getElementById("transactionsList");
+                    <div class="dash-panel dash-penalty-preview">
+                        <div class="dash-section-heading">
+                            <div>
+                                <h3>Penalty Overview</h3>
+                                <p>Late payment monitoring</p>
+                            </div>
+                            <a href="penalties.html" class="dash-small-link">View →</a>
+                        </div>
 
-        transactionList.innerHTML = dashboardTransactions.map(transaction => `
-            <div class="dashboard-transaction-item">
+                        <div class="dash-status-warning dash-status-box">
+                            <span>!</span>
+                            <div>
+                                <strong>No penalties recorded</strong>
+                                <p>You're currently in good standing.</p>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="dashboard-transaction-icon">+</div>
+                    <div class="dash-panel dash-receipt-preview">
+                        <div class="dash-section-heading">
+                            <div>
+                                <h3>Digital Receipts</h3>
+                                <p>Proof of your contributions</p>
+                            </div>
+                            <a href="receipts.html" class="dash-small-link">View →</a>
+                        </div>
 
-                <div class="dashboard-transaction-info">
-                    <strong>${transaction.title}</strong>
-                    <span>${transaction.date}</span>
+                        <div class="dash-status-success dash-receipt-box">
+                            <span>✓</span>
+                            <div>
+                                <strong>Receipts available</strong>
+                                <p>Your payment records are ready to view.</p>
+                            </div>
+                        </div>
+
+                        <a href="receipts.html" class="dash-receipt-button">
+                            View Receipts →
+                        </a>
+                    </div>
+
                 </div>
 
-                <div class="dashboard-transaction-right">
-                    <strong>${transaction.amount}</strong>
-                    <span class="dashboard-paid-status">${transaction.status}</span>
-                </div>
+            </section>
 
-            </div>
-        `).join("");
+        </div>
+    `;
 
-    </script>
+    createLayout("dashboard", dashboardContent);
+</script>
+
+<script src="../js/main.js"></script>
 
 </body>
 </html>
-```

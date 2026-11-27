@@ -5,12 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Ekub | Welcome Back</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
     <main class="login-container">
 
+        <!-- BRAND SECTION -->
         <section class="brand-section">
             <div class="brand">
                 <div class="brand-icon">E</div>
@@ -33,6 +34,7 @@
             </div>
         </section>
 
+        <!-- LOGIN SECTION -->
         <section class="form-section">
             <div class="form-wrapper">
 
@@ -49,16 +51,20 @@
 
                 <form id="loginForm">
 
+                    <!-- EMAIL -->
                     <div class="form-group">
                         <label for="email">Email address</label>
                         <input
                             type="email"
                             id="email"
+                            name="email"
                             placeholder="you@example.com"
+                            autocomplete="email"
                             required
                         >
                     </div>
 
+                    <!-- PASSWORD -->
                     <div class="form-group">
                         <div class="password-heading">
                             <label for="password">Password</label>
@@ -71,22 +77,31 @@
                             <input
                                 type="password"
                                 id="password"
+                                name="password"
                                 placeholder="Enter your password"
+                                autocomplete="current-password"
                                 required
                             >
-                            <button type="button" id="togglePassword">
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
                                 Show
                             </button>
                         </div>
                     </div>
 
+                    <!-- REMEMBER -->
                     <div class="remember-row">
                         <label class="remember-label">
-                            <input type="checkbox" id="remember">
+                            <input type="checkbox" id="remember" name="remember">
                             <span>Remember me</span>
                         </label>
                     </div>
 
+                    <!-- SUBMIT -->
                     <button type="submit" class="login-button">
                         Sign in <span>→</span>
                     </button>
@@ -95,11 +110,13 @@
 
                 </form>
 
+                <!-- REGISTER -->
                 <div class="signup-text">
                     New to Digital Ekub?
                     <a href="pages/register.html">Create an account</a>
                 </div>
 
+                <!-- FOOTER -->
                 <div class="security-note">
                     <span>✦</span>
                     Your community. Your savings. Your future.

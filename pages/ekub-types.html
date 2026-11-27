@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Ekub | Explore Ekub Types</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+/* EKUB TYPES PAGE */
+
+.types-page {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #17372B;
+}
+
+.types-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.types-eyebrow {
+    color: #07845C;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.types-header h1 {
+    font-size: 28px;
+    margin: 9px 0;
+    color: #153B2D;
+}
+
+.types-header p,
+.types-toolbar p {
+    color: #84948B;
+    font-size: 13px;
+    margin: 0;
+}
+
+.types-create-btn {
+    background: #07845C;
+    color: white;
+    text-decoration: none;
+    padding: 13px 19px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.types-create-btn:hover {
+    background: #056D4B;
+}
+
+.types-intro {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    background: #EAF5EE;
+    border: 1px solid #D9EBDD;
+    border-radius: 13px;
+}
+
+.types-intro-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #07845C;
+    color: white;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.types-intro strong {
+    color: #15543B;
+    font-size: 14px;
+}
+
+.types-intro p {
+    color: #758D7F;
+    font-size: 11px;
+    margin: 6px 0 0;
+    line-height: 1.6;
+}
+
+.types-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.types-toolbar h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    color: #153B2D;
+}
+
+.types-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 43px;
+    width: 290px;
+    padding: 0 13px;
+    background: white;
+    border: 1px solid #E5ECE7;
+    border-radius: 9px;
+}
+
+.types-search span {
+    color: #82948A;
+    font-size: 19px;
+}
+
+.types-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: #17372B;
+}
+
+.types-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.type-filter {
+    padding: 10px 17px;
+    border: 1px solid #E2EAE4;
+    background: white;
+    color: #75857C;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.type-filter:hover,
+.type-filter.active {
+    background: #07845C;
+    border-color: #07845C;
+    color: white;
+}
+
+.types-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.type-card {
+    background: white;
+    border: 1px solid #E7EEE9;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    transition: .25s;
+}
+
+.type-card:hover {
+    transform: translateY(-4px);
+    border-color: #9CCEB8;
+    box-shadow: 0 9px 24px rgba(6,75,57,.07);
+}
+
+.type-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.type-card-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    background: #EAF5EE;
+    color: #07845C;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.type-category {
+    background: #F0F5F1;
+    color: #688276;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.type-card h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+    color: #183E2F;
+}
+
+.type-card > p {
+    font-size: 11px;
+    color: #839188;
+    line-height: 1.8;
+    margin: 0 0 22px;
+    flex: 1;
+}
+
+.type-explore-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DDEBE1;
+    border-radius: 8px;
+    background: #F5FAF6;
+    color: #07845C;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.type-explore-btn:hover {
+    background: #07845C;
+    color: white;
+}
+
+.type-explore-btn span {
+    font-size: 16px;
+}
+
+.types-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    padding: 45px 20px;
+    border: 1px solid #E7EEE9;
+    border-radius: 12px;
+}
+
+.types-empty strong {
+    color: #17372B;
+}
+
+.types-empty p {
+    color: #84948B;
+    font-size: 12px;
+}
+
+/* DETAILS MODAL */
+
+.type-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background: rgba(13, 36, 27, .58);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.type-modal.show {
+    display: flex;
+}
+
+.type-modal-content {
+    width: 100%;
+    max-width: 530px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    animation: typeModalIn .2s ease;
+}
+
+@keyframes typeModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.type-modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.type-details-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: #EAF5EE;
+    color: #07845C;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.type-modal-content h2 {
+    font-size: 22px;
+    color: #153B2D;
+    margin: 7px 0;
+}
+
+.type-modal-content p {
+    color: #7C8D83;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.type-modal-close {
+    border: none;
+    background: #F0F5F1;
+    color: #496354;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.type-modal-close:hover {
+    background: #E0EEE4;
+}
+
+.type-modal-divider {
+    border: 0;
+    border-top: 1px solid #EDF1EE;
+    margin: 20px 0;
+}
+
+.type-modal-content h3 {
+    color: #244D39;
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.type-benefits {
+    display: grid;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+}
+
+.type-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #63766A;
+    font-size: 12px;
+}
+
+.type-benefits li span {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    background: #E5F5EB;
+    color: #07845C;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.type-suitable {
+    padding: 17px;
+    background: #F5F9F6;
+    border-radius: 9px;
+    margin-bottom: 20px;
+}
+
+.type-suitable h3 {
+    margin-bottom: 6px;
+}
+
+.type-suitable p {
+    margin: 0;
+}
+
+.type-modal-action {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 13px;
+    background: #07845C;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.type-modal-action:hover {
+    background: #056D4B;
+}
+
+.type-demo-note {
+    text-align: center;
+    font-size: 10px !important;
+    margin: 13px 0 0;
+}
+
+.types-bottom-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #F1F6F2;
+    border-radius: 9px;
+    padding: 16px;
+}
+
+.types-bottom-note span {
+    color: #07845C;
+    font-size: 17px;
+}
+
+.types-bottom-note p {
+    margin: 0;
+    color: #788A7F;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .types-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    .types-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .types-header h1 {
+        font-size: 23px;
+    }
+
+    .types-create-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .types-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .types-search {
+        width: 100%;
+    }
+
+    .types-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .types-intro {
+        align-items: flex-start;
+        padding: 16px;
+    }
+
+    .type-modal-content {
+        padding: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script src="../js/layout.js"></script>
+
+<script>
+
+const ekubTypes = [
+    {
+        id: "merchant",
+        name: "Merchant Ekub",
+        category: "Business",
+        icon: "▣",
+        description: "Designed for traders and small business owners who want to build business capital together.",
+        benefits: [
+            "Build business capital",
+            "Support business growth",
+            "Save with other merchants"
+        ],
+        suitable: "Shop owners, traders and entrepreneurs"
+    },
+    {
+        id: "driver",
+        name: "Driver Ekub",
+        category: "Transport",
+        icon: "🚘",
+        description: "A savings circle for drivers working toward vehicle, maintenance or transport-related goals.",
+        benefits: [
+            "Save toward a vehicle",
+            "Plan maintenance costs",
+            "Share a common savings goal"
+        ],
+        suitable: "Taxi, ride-hailing and professional drivers"
+    },
+    {
+        id: "worker",
+        name: "Worker Ekub",
+        category: "Personal",
+        icon: "♙",
+        description: "A community savings circle for employees and people with regular income.",
+        benefits: [
+            "Build a saving habit",
+            "Plan personal expenses",
+            "Reach financial goals together"
+        ],
+        suitable: "Employees and salaried workers"
+    },
+    {
+        id: "materials",
+        name: "Materials Ekub",
+        category: "Projects",
+        icon: "▤",
+        description: "A group savings option for people planning construction, renovation or material purchases.",
+        benefits: [
+            "Plan project expenses",
+            "Save toward materials",
+            "Work toward shared goals"
+        ],
+        suitable: "Builders, homeowners and project groups"
+    },
+    {
+        id: "car",
+        name: "Car Ekub",
+        category: "Personal",
+        icon: "🚗",
+        description: "A savings circle for people working toward buying a car or meeting vehicle-related goals.",
+        benefits: [
+            "Save toward a car",
+            "Plan a major purchase",
+            "Stay consistent with contributions"
+        ],
+        suitable: "People planning to purchase a vehicle"
+    },
+    {
+        id: "house",
+        name: "House Ekub",
+        category: "Projects",
+        icon: "⌂",
+        description: "A community savings option for people working toward housing and property goals.",
+        benefits: [
+            "Plan for a home",
+            "Save toward property goals",
+            "Build financial discipline"
+        ],
+        suitable: "Future homeowners and families"
+    }
+];
+
+createLayout("ekub-types", `
+
+<section class="types-page">
+
+    <div class="types-header">
+        <div>
+            <span class="types-eyebrow">EXPLORE YOUR OPTIONS</span>
+            <h1>Find the Ekub that fits your goals.</h1>
+            <p>Choose a savings circle that matches what you are working toward.</p>
+        </div>
+
+        <a href="ekub.html" class="types-create-btn">
+            My Ekubs →
+        </a>
+    </div>
+
+    <div class="types-intro">
+        <div class="types-intro-icon">◎</div>
+        <div>
+            <strong>Save together. Achieve more together.</strong>
+            <p>Every Ekub type is designed around a different savings goal. Explore the options and find your circle.</p>
+        </div>
+    </div>
+
+    <div class="types-toolbar">
+        <div>
+            <h2>Explore Ekub types</h2>
+            <p id="typesCount">6 savings options</p>
+        </div>
+
+        <div class="types-search">
+            <span>⌕</span>
+            <input type="search"
+                   id="typeSearch"
+                   placeholder="Search Ekub types...">
+        </div>
+    </div>
+
+    <div class="types-filters" id="typesFilters">
+        <button class="type-filter active" data-filter="All">All types</button>
+        <button class="type-filter" data-filter="Business">Business</button>
+        <button class="type-filter" data-filter="Transport">Transport</button>
+        <button class="type-filter" data-filter="Personal">Personal</button>
+        <button class="type-filter" data-filter="Projects">Projects</button>
+    </div>
+
+    <div class="types-grid" id="typesGrid"></div>
+
+    <div class="types-bottom-note">
+        <span>ⓘ</span>
+        <p>Contribution amounts, schedules, member limits and group rules are decided when an Ekub group is created. The options above are categories, not fixed financial plans.</p>
+    </div>
+
+</section>
+
+<div class="type-modal" id="typeModal">
+    <div class="type-modal-content" id="typeModalContent"></div>
+</div>
+
+`);
+
+const grid = document.getElementById("typesGrid");
+const searchInput = document.getElementById("typeSearch");
+const countLabel = document.getElementById("typesCount");
+const modal = document.getElementById("typeModal");
+const modalContent = document.getElementById("typeModalContent");
+
+let activeFilter = "All";
+
+function renderTypes() {
+
+    const searchTerm = searchInput.value.trim().toLowerCase();
+
+    const filtered = ekubTypes.filter(type => {
+
+        const matchesFilter =
+            activeFilter === "All" ||
+            type.category === activeFilter;
+
+        const searchableText = [
+            type.name,
+            type.description,
+            type.category,
+            type.suitable,
+            ...type.benefits
+        ].join(" ").toLowerCase();
+
+        return matchesFilter && searchableText.includes(searchTerm);
+
+    });
+
+    countLabel.textContent =
+        `${filtered.length} ${filtered.length === 1 ? "option" : "options"} found`;
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div class="types-empty">
+                <strong>No Ekub types found</strong>
+                <p>Try another search or choose a different category.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = filtered.map(type => `
+
+        <article class="type-card">
+
+            <div class="type-card-top">
+                <span class="type-card-icon">${type.icon}</span>
+                <span class="type-category">${type.category}</span>
+            </div>
+
+            <h3>${type.name}</h3>
+
+            <p>${type.description}</p>
+
+            <button class="type-explore-btn"
+                    data-id="${type.id}">
+                Explore details <span>→</span>
+            </button>
+
+        </article>
+
+    `).join("");
+
+    grid.querySelectorAll(".type-explore-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+            showTypeDetails(button.dataset.id);
+        });
+
+    });
+
+}
+
+function showTypeDetails(id) {
+
+    const type = ekubTypes.find(item => item.id === id);
+
+    if (!type) return;
+
+    modalContent.innerHTML = `
+
+        <div class="type-modal-top">
+            <div>
+                <span class="type-details-icon">${type.icon}</span>
+                <span class="types-eyebrow">
+                    ${type.category.toUpperCase()} SAVINGS
+                </span>
+                <h2>${type.name}</h2>
+            </div>
+
+            <button class="type-modal-close"
+                    id="closeTypeModal"
+                    aria-label="Close">
+                ✕
+            </button>
+        </div>
+
+        <p>${type.description}</p>
+
+        <hr class="type-modal-divider">
+
+        <h3>Why choose this Ekub?</h3>
+
+        <ul class="type-benefits">
+            ${type.benefits.map(item => `
+                <li>
+                    <span>✓</span>
+                    ${item}
+                </li>
+            `).join("")}
+        </ul>
+
+        <div class="type-suitable">
+            <h3>Suitable for</h3>
+            <p>${type.suitable}</p>
+        </div>
+
+        <a href="ekub.html" class="type-modal-action">
+            Continue to My Ekubs →
+        </a>
+
+        <p class="type-demo-note">
+            Group availability and rules will be shown when you create or join a group.
+        </p>
+
+    `;
+
+    modal.classList.add("show");
+
+    document.getElementById("closeTypeModal")
+        .addEventListener("click", closeTypeModal);
+
+}
+
+function closeTypeModal() {
+    modal.classList.remove("show");
+}
+
+document.getElementById("typesFilters")
+    .addEventListener("click", function(event) {
+
+        const button = event.target.closest(".type-filter");
+
+        if (!button) return;
+
+        document.querySelectorAll(".type-filter")
+            .forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+
+        activeFilter = button.dataset.filter;
+
+        renderTypes();
+
+    });
+
+searchInput.addEventListener("input", renderTypes);
+
+modal.addEventListener("click", function(event) {
+
+    if (event.target === modal) {
+        closeTypeModal();
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeTypeModal();
+    }
+
+});
+
+renderTypes();
+
+</script>
+
+</body>
+</html>
